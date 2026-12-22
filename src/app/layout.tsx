@@ -1,53 +1,56 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
+import localFont from 'next/font/local'
+import { PERSON } from '@/lib/data'
 import './globals.css'
 
+// Self-hosted (OFL) so builds never depend on Google Fonts being reachable.
+const sans = localFont({
+  src: '../fonts/jakarta.woff2',
+  weight: '200 800',
+  variable: '--font',
+  display: 'swap',
+})
+
+const URL_BASE = 'https://gauthammanuruprabhu.netlify.app'
+const title = 'Gautham Manuru Prabhu · Software Engineer'
+const description =
+  'Software engineer at Cisco, building AI agents and the backend systems behind them.'
+
 export const metadata: Metadata = {
-  title: 'Gautham Manuru Prabhu · Software Engineer, Hardware Test',
-  description:
-    'Software Engineer II at Cisco. Built an agentic test-triage platform over 3.5M+ manufacturing test records from switches, routers, line cards and ASIC-based boards. It reads FCT, ICT, JTAG and burn-in logs and root-causes about 70% of previously undiagnosed failures.',
-  keywords: [
-    'Gautham Manuru Prabhu',
-    'Hardware Test',
-    'Manufacturing Test',
-    'FCT',
-    'ICT',
-    'JTAG',
-    'Boundary Scan',
-    'Burn-in',
-    'ASIC',
-    'NPI',
-    'Automated Optical Inspection',
-    'Failure Analysis',
-    'Embedded Systems',
-    'Computer Architecture',
-    'Computer Engineering',
-    'Cisco',
-    'Agentic AI',
-  ],
-  authors: [{ name: 'Gautham Manuru Prabhu' }],
-  openGraph: {
-    title: 'Gautham Manuru Prabhu · Software Engineer, Hardware Test',
-    description:
-      'Hardware test triage at Cisco over FCT, ICT, JTAG and burn-in logs. Automated optical inspection on assembly lines. First-author poster at Stanford\'s Graph Learning Workshop.',
-    type: 'website',
-    locale: 'en_US',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Gautham Manuru Prabhu · Software Engineer, Hardware Test',
-  },
+  metadataBase: new URL(URL_BASE),
+  title,
+  description,
+  authors: [{ name: PERSON.name }],
+  alternates: { canonical: '/' },
+  openGraph: { title, description, type: 'website', url: URL_BASE, locale: 'en_US', siteName: PERSON.name },
+  twitter: { card: 'summary_large_image', title, description },
   robots: { index: true, follow: true },
+}
+
+export const viewport: Viewport = { themeColor: '#0a101e', colorScheme: 'dark light' }
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: PERSON.name,
+  jobTitle: 'Software Engineer II',
+  url: URL_BASE,
+  worksFor: { '@type': 'Organization', name: 'Cisco Systems' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Manipal Institute of Technology' },
+  sameAs: [PERSON.github, PERSON.linkedin, PERSON.research],
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-theme="dark" className={sans.variable} suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <script dangerouslySetInnerHTML={{ __html: "try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}" }} />
       </head>
-      <body>{children}</body>
+      <body>
+        <a href="#main" className="skip">Skip to content</a>
+        {children}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      </body>
     </html>
   )
 }

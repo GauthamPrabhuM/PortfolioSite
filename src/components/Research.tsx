@@ -1,39 +1,61 @@
-import { SectionHead } from './ui/SectionHead'
-import { More } from './ui/More'
-import { RESEARCH_EXPERIENCE } from '@/lib/data'
+/* eslint-disable @next/next/no-img-element */
+import { LABS, PERSON, TECH, WINS } from '@/lib/data'
 
 export function Research() {
   return (
-    <section className="sec" id="research">
-      <SectionHead numeral="III." title="Research" />
-
-      {RESEARCH_EXPERIENCE.map((a, i) => (
-        <article className="entry" key={a.id} data-reveal>
-          <div className="entry_aside">
-            <span className="entry_when">{a.period}</span>
-            <span className="entry_where">{a.location}</span>
-            {a.badge && <span className="mark">{a.badge}</span>}
-          </div>
-
+    <>
+      <section className="wrap section" id="research">
+        <h2>Research</h2>
+        <div className="card research">
           <div>
-            <h3 className="entry_title entry_title_sm">{a.title}</h3>
-            <p className="entry_org">
-              <em>{a.institution}</em> · {a.advisor.replace(/^\w+:\s*/, '')}
-            </p>
-            {i === 0 ? (
-              <div className="entry_prose">
-                <p>{a.summary}</p>
-              </div>
-            ) : (
-              <More>
-                <div className="entry_prose">
-                  <p>{a.summary}</p>
-                </div>
-              </More>
-            )}
+            <p className="big">Six published papers with 60+ citations</p>
+            <a className="btn" href={PERSON.research}>Visit my research site</a>
           </div>
-        </article>
-      ))}
-    </section>
+          <ul>
+            {LABS.map(l => (
+              <li key={l.name}>
+                <span className="logo"><img src={l.logo} alt="" /></span>
+                <div>
+                  <h3>{l.name}</h3>
+                  <p>{l.topic}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="wrap section about" id="about">
+        <div>
+          <h2>Education</h2>
+          <div className="degree">
+            <span className="logo"><img src="/assets/logos/mit.png" alt="" /></span>
+            <p>
+            <b>B.Tech in Computer Science and Engineering</b>
+            Manipal Institute of Technology, 2020 to 2024
+            <br />
+            CGPA 8.91/10, minor in Big Data Analytics
+            </p>
+          </div>
+        </div>
+        <div>
+          <h2>Highlights</h2>
+          <ul className="wins">
+            {WINS.map(w => (
+              <li key={w.text}><span>{w.year}</span>{w.text}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="wrap section tech" id="tools">
+        <h2>Tools I use</h2>
+        <ul>
+          {TECH.map(([icon, name]) => (
+            <li key={icon}><img src={`/assets/tech/${icon}.svg`} alt="" width={30} height={30} loading="lazy" />{name}</li>
+          ))}
+        </ul>
+      </section>
+    </>
   )
 }
