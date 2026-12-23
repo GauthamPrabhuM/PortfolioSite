@@ -1,19 +1,18 @@
-import { Hero } from '@/components/Hero'
-import { Work } from '@/components/Work'
-import { Projects } from '@/components/Projects'
-import { Research } from '@/components/Research'
-import { Footer } from '@/components/Footer'
+import { Side } from '@/components/Side'
+import { About, Awards, Education, Experience, Projects, Research } from '@/components/Sections'
 
 export default function Page() {
   return (
-    <>
+    <div className="page">
+      <Side />
       <main id="main">
-        <Hero />
-        <Work />
+        <About />
+        <Experience />
         <Projects />
         <Research />
+        <Education />
+        <Awards />
       </main>
-      <Footer />
-    </>
+    </div>
   )
 }

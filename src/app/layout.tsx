@@ -5,8 +5,8 @@ import './globals.css'
 
 // Self-hosted (OFL) so builds never depend on Google Fonts being reachable.
 const sans = localFont({
-  src: '../fonts/jakarta.woff2',
-  weight: '200 800',
+  src: '../fonts/source-sans-3.woff2',
+  weight: '200 900',
   variable: '--font',
   display: 'swap',
 })
@@ -14,7 +14,7 @@ const sans = localFont({
 const URL_BASE = 'https://gauthammanuruprabhu.netlify.app'
 const title = 'Gautham Manuru Prabhu · Software Engineer'
 const description =
-  'Software engineer at Cisco, building AI agents and the backend systems behind them.'
+  'Software Engineer II at Cisco, building AI agents and the backend systems behind them.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(URL_BASE),
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 }
 
-export const viewport: Viewport = { themeColor: '#0a101e', colorScheme: 'dark light' }
+export const viewport: Viewport = { themeColor: '#1b2e4b', colorScheme: 'dark light' }
 
 const jsonLd = {
   '@context': 'https://schema.org',
