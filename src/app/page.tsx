@@ -1,5 +1,5 @@
 import { Side } from '@/components/Side'
-import { About, Awards, Education, Experience, Projects, Research } from '@/components/Sections'
+import { About, Awards, Education, Experience, Hobbies, Projects, Research } from '@/components/Sections'
 
 export default function Page() {
   return (
@@ -12,6 +12,7 @@ export default function Page() {
         <Research />
         <Education />
         <Awards />
+        <Hobbies />
       </main>
     </div>
   )

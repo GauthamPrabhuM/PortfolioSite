@@ -1,4 +1,5 @@
-import { FAULT_RUN, LABS, PAPERS, PERSON, PROJECTS, ROLES, SCHOOLS, SKILLS, WINS } from '@/lib/data'
+/* eslint-disable @next/next/no-img-element */
+import { FAULT_RUN, HOBBIES, LABS, PAPERS, PERSON, PROJECTS, ROLES, SCHOOLS, SKILLS, WINS } from '@/lib/data'
 import { LogoRow, PicRow } from './Rows'
 
 export function About() {
@@ -90,6 +91,26 @@ export function Awards() {
       <dl className="pairs">
         {SKILLS.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
       </dl>
+    </section>
+  )
+}
+
+export function Hobbies() {
+  return (
+    <section id="hobbies">
+      <h2>Hobbies</h2>
+      <div className="album">
+        {HOBBIES.map(row => (
+          <div key={row[0].id}>
+            {row.map(p => (
+              <figure key={p.id} className={`h_${p.id}`} style={{ flexGrow: p.w / p.h }}>
+                <img src={`/assets/hobbies/${p.id}.webp`} alt={p.alt} width={p.w} height={p.h} loading="lazy" />
+                <figcaption>{p.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        ))}
+      </div>
     </section>
   )
 }

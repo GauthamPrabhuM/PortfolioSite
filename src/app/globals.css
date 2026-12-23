@@ -91,18 +91,28 @@ section + section { margin-top: 76px; }
 .pairs dd { color: var(--text); }
 .second { margin-top: 64px; }
 
+/* photos */
+.album { display: grid; gap: 24px; }
+.album > div { display: flex; gap: 12px; }
+.album figure { flex: 1 1 0; min-width: 0; margin: 0; }
+.album img { width: 100%; border-radius: 4px; }
+.album figcaption { text-wrap: balance; margin-top: 7px; line-height: 1.35; color: var(--quiet); }
+
 .lost { padding: 120px 32px; }
 .lost p { margin: 12px 0 20px; }
 
 /* Short laptop screens: everything in the panel still fits without scrolling. */
-@media (max-height: 760px) and (min-width: 901px) {
+@media (min-width: 901px) {
+  .who img { aspect-ratio: auto; height: clamp(180px, calc(100vh - 645px), 270px); }
+}
+@media (max-height: 860px) and (min-width: 901px) {
   .side { padding-bottom: 14px; }
-  .who img { aspect-ratio: auto; height: 21vh; margin-bottom: 14px; }
+  .who img { height: clamp(104px, calc(100vh - 512px), 270px); margin-bottom: 14px; }
   .who h1 { font-size: 1.5rem; margin-bottom: 6px; }
   .reach { margin-top: 10px; }
   .reach a { min-height: 30px; }
   .side nav { margin-block: 12px; padding-top: 12px; }
-  .side nav a { padding-block: 3px; }
+  .side nav a { padding-block: 1px; }
 }
 @media (max-width: 1180px) {
   .page { grid-template-columns: 276px minmax(0, 1fr); }
@@ -142,6 +152,11 @@ section + section { margin-top: 76px; }
   .line_up { flex-direction: column; }
   .pic_row { grid-template-columns: 1fr; gap: 14px; }
   .pic_row + .pic_row { margin-top: 40px; }
+  .album { grid-template-columns: 1fr 1fr; gap: 18px 12px; }
+  .album > div { display: contents; }
+  .album img { aspect-ratio: 1; object-fit: cover; object-position: 50% 25%; }
+  .h_milky-way { grid-column: 1 / -1; }
+  .album .h_milky-way img { aspect-ratio: auto; }
   .pairs > div { grid-template-columns: 1fr; gap: 0; padding-block: 7px; }
   .years > div { grid-template-columns: 50px minmax(0, 1fr); gap: 12px; padding-block: 5px; }
 }

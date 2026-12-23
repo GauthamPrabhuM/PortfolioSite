@@ -18,6 +18,7 @@ export const SECTIONS = [
   ['research', 'Research'],
   ['education', 'Education'],
   ['awards', 'Awards and skills'],
+  ['hobbies', 'Hobbies'],
 ] as const
 
 export const ROLES = [
@@ -155,4 +156,19 @@ export const SKILLS = [
   ['Backend and cloud', 'FastAPI, PostgreSQL, Docker, Kubernetes, AWS, Google Cloud, Jenkins, GitHub Actions'],
   ['Machine learning', 'PyTorch, PyTorch Geometric, Hugging Face'],
   ['AI agents', 'LangChain, LangGraph, LangSmith, MCP, Ragas, Pinecone'],
+]
+
+// Two rows. Photos in a row share one height, so each width follows its own shape.
+export const HOBBIES = [
+  [
+    { id: 'milky-way', w: 1000, h: 725, caption: 'The Milky Way from Manipal’s college grounds, with 4 hours of exposure and image processing', alt: 'Milky Way above dark trees and an apartment building' },
+    { id: 'orion', w: 951, h: 951, caption: 'The Orion Nebula, captured through the Dobsonian', alt: 'The Orion Nebula in blue and purple, surrounded by stars' },
+    { id: 'astronomy-club', w: 787, h: 912, caption: 'The Dobsonian, with the astronomy club', alt: 'Five students standing behind a large Dobsonian telescope at night' },
+  ],
+  [
+    { id: 'diving', w: 1000, h: 790, caption: 'Scuba diving', alt: 'Gautham underwater in scuba gear above a rocky seabed' },
+    { id: 'trek', w: 672, h: 896, caption: 'Best seat on the trek', alt: 'Gautham on a wooden bench with forested hills behind' },
+    { id: 'muffin', w: 873, h: 1000, caption: 'Muffin, whom I met on a trek', alt: 'Gautham with Muffin, a golden retriever' },
+    { id: 'minzub', w: 845, h: 998, caption: 'My kitten, Minzub', alt: 'Minzub, a black and white kitten, looking out of a window' },
+  ],
 ]
